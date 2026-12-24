@@ -1,0 +1,42 @@
+name: Sync top 100 AI agent repos
+
+on:
+  schedule:
+    - cron: '17 9 * * *' # every day, 1:17 AM Pacific
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-top-ai-agents
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Pull the top 100 from GitHub (read-only) and update the site's database
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: node scripts/sync-top-ai-agents.mjs
+
+      - name: Commit the updated list
+        run: |
+          if git diff --quiet -- public/top-ai-agents.json; then
+            echo "List unchanged."
+            exit 0
+          fi
+          git config user.name "aiverse-sync-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/top-ai-agents.json
+          git commit -m "Sync top 100 AI agent repos ($(date -u +%Y-%m-%d))"
+          git push

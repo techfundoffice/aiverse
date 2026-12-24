@@ -1,0 +1,2 @@
+# Repos to keep off the top-100 list, one owner/name per line.
+# Add a line here to drop a spam or unwanted repo on the next daily sync.
