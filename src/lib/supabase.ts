@@ -4,8 +4,24 @@ import { createClient } from '@supabase/supabase-js'
 const supabaseUrl = import.meta.env.VITE_SUPABASE_URL || 'https://placeholder.supabase.co'
 const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY || 'placeholder-key'
 
-// Create Supabase client
+// Create Supabase client (still used for sign-in only)
 export const supabase = createClient(supabaseUrl, supabaseAnonKey)
+
+// Tools and categories come from Cloudflare D1, through the AIverse API Worker.
+export const API_URL =
+  import.meta.env.VITE_API_URL || 'https://aiverse-top-agents-sync.webmaster-bc8.workers.dev'
+
+export async function fetchTools(): Promise<Tool[]> {
+  const res = await fetch(`${API_URL}/api/tools`)
+  if (!res.ok) throw new Error(`Loading tools failed: ${res.status}`)
+  return res.json()
+}
+
+export async function fetchCategories(): Promise<Category[]> {
+  const res = await fetch(`${API_URL}/api/categories`)
+  if (!res.ok) throw new Error(`Loading categories failed: ${res.status}`)
+  return res.json()
+}
 
 // Database types
 export interface Tool {

@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react'
 import { Award, Star, ExternalLink } from 'lucide-react'
-import { supabase, Tool } from '../lib/supabase'
+import { fetchTools, Tool } from '../lib/supabase'
 
 function ProductOfTheDay() {
   const [productOfTheDay, setProductOfTheDay] = useState<Tool | null>(null)
@@ -12,35 +12,11 @@ function ProductOfTheDay() {
 
   async function loadProductOfTheDay() {
     try {
-      // Get a featured tool with high popularity score
-      const { data, error } = await supabase
-        .from('tools')
-        .select('*')
-        .eq('featured', true)
-        .gte('popularity_score', 6.0)
-        .order('popularity_score', { ascending: false })
-        .limit(1)
-        .maybeSingle()
-
-      if (error) throw error
-      setProductOfTheDay(data)
+      // Tools arrive most popular first; pick the top featured one.
+      const tools = await fetchTools()
+      setProductOfTheDay(tools.find(t => t.featured && t.popularity_score >= 6) || tools[0] || null)
     } catch (error) {
       console.error('Error loading product of the day:', error)
-      // Fallback: get any tool
-      try {
-        const { data, error } = await supabase
-          .from('tools')
-          .select('*')
-          .order('popularity_score', { ascending: false })
-          .limit(1)
-          .maybeSingle()
-
-        if (!error && data) {
-          setProductOfTheDay(data)
-        }
-      } catch (fallbackError) {
-        console.error('Error loading fallback product:', fallbackError)
-      }
     } finally {
       setLoading(false)
     }

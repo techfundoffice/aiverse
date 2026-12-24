@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { Search, Filter, Grid, List, Star, Award, Sparkles } from 'lucide-react'
-import { supabase, Tool } from '../lib/supabase'
+import { fetchTools, Tool } from '../lib/supabase'
 import ToolCard from '../components/ToolCard'
 import TopRecommendationOfTheDay from '../components/TopRecommendationOfTheDay'
 import NewToolsThisMonth from '../components/NewToolsThisMonth'
@@ -85,13 +85,7 @@ function HomePage() {
 
   async function loadAllTools() {
     try {
-      const { data, error } = await supabase
-        .from('tools')
-        .select('*')
-        .order('popularity_score', { ascending: false })
-
-      if (error) throw error
-      setAllTools(data || [])
+      setAllTools(await fetchTools())
     } catch (error) {
       console.error('Error loading tools:', error)
     } finally {

@@ -17,7 +17,7 @@ import {
   Play,
   X
 } from 'lucide-react'
-import { supabase } from '../lib/supabase'
+import { fetchCategories } from '../lib/supabase'
 
 interface SidebarProps {
   isOpen: boolean
@@ -64,13 +64,8 @@ function Sidebar({ isOpen, onClose }: SidebarProps) {
 
   async function loadCategories() {
     try {
-      const { data, error } = await supabase
-        .from('categories')
-        .select('*')
-        .order('tools_count', { ascending: false })
-
-      if (error) throw error
-      setCategories(data || [])
+      const data = await fetchCategories()
+      setCategories(data.sort((a, b) => (b.tools_count || 0) - (a.tools_count || 0)))
     } catch (error) {
       console.error('Error loading categories:', error)
     } finally {
