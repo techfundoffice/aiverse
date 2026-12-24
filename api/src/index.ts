@@ -1,8 +1,11 @@
 import { createClient } from '@supabase/supabase-js';
+import { syncTopAgents } from './topAgents';
 
 export interface Env {
   SUPABASE_URL: string;
   SUPABASE_ANON_KEY: string;
+  SUPABASE_SERVICE_ROLE_KEY?: string; // needed only by the weekly sync
+  GITHUB_TOKEN?: string; // optional, for higher GitHub rate limits
 }
 
 // CORS headers
@@ -13,6 +16,15 @@ const corsHeaders = {
 };
 
 export default {
+  // Weekly: refresh the top 100 AI agent repos from GitHub (cron in wrangler.toml).
+  async scheduled(_event: ScheduledEvent, env: Env, ctx: ExecutionContext): Promise<void> {
+    ctx.waitUntil(
+      syncTopAgents(env)
+        .then((msg) => console.log(msg))
+        .catch((e) => console.error('Top AI agents sync failed:', e)),
+    );
+  },
+
   async fetch(request: Request, env: Env): Promise<Response> {
     // Handle CORS preflight
     if (request.method === 'OPTIONS') {

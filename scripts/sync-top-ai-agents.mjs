@@ -1,7 +1,7 @@
-// Daily sync: the 100 most-starred AI agent repos on GitHub.
+// Weekly sync: the 100 most-starred AI agent repos on GitHub.
 // Reads from GitHub only. It never changes the repos it lists.
 //
-// 1. Writes public/top-ai-agents.json (committed by the GitHub Action).
+// 1. Writes public/top-ai-agents.json (committed by the weekly GitHub Action).
 // 2. If SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY are set, also updates the
 //    site's "tools" table so the live site shows them.
 //
