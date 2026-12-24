@@ -1,8 +1,8 @@
-name: Sync top 100 AI agent repos (weekly)
+name: Sync top 100 AI agent repos (monthly)
 
 on:
   schedule:
-    - cron: '17 9 * * 1' # weekly, Mondays 1:17 AM Pacific
+    - cron: '17 9 1 * *' # monthly, 1st of the month, 1:17 AM Pacific
   workflow_dispatch: {}
 
 permissions:

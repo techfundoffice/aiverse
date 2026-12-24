@@ -16,7 +16,7 @@ const corsHeaders = {
 };
 
 export default {
-  // Weekly: refresh the top 100 AI agent repos from GitHub (cron in wrangler.toml).
+  // Monthly: refresh the top 100 AI agent repos from GitHub (cron in wrangler.toml).
   async scheduled(_event: ScheduledEvent, env: Env, ctx: ExecutionContext): Promise<void> {
     ctx.waitUntil(
       syncTopAgents(env)

@@ -1,6 +1,6 @@
-// Weekly sync: the 100 most-starred AI agent repos on GitHub -> Supabase "tools" table.
+// Monthly sync: the 100 most-starred AI agent repos on GitHub -> Supabase "tools" table.
 // Reads from GitHub only. It never changes the repos it lists.
-// Runs from the Worker's weekly cron (see [triggers] in wrangler.toml).
+// Runs from the monthly cron (see [triggers] in wrangler.toml).
 
 export interface SyncEnv {
   SUPABASE_URL: string;

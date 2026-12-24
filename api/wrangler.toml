@@ -7,9 +7,9 @@ routes = [
   { pattern = "api.mattmarcusai.com", custom_domain = true }
 ]
 
-# Weekly sync of the top 100 AI agent repos on GitHub: Mondays 9:17 UTC (1:17 AM Pacific)
+# Monthly sync of the top 100 AI agent repos on GitHub: 1st of the month, 9:17 UTC (1:17 AM Pacific)
 [triggers]
-crons = ["17 9 * * 1"]
+crons = ["17 9 1 * *"]
 
 # Environment variables (will be set via wrangler secret)
 # SUPABASE_URL and SUPABASE_ANON_KEY will be added as secrets
